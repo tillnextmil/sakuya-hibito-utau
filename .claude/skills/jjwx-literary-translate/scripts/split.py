@@ -19,7 +19,8 @@ for f in files:
             blocks.append({'k':'img','t':m.group(4)})
         elif m.group(5) is not None:
             h = m.group(6)
-            if '<div class="image">' in h: continue
+            if "<div class=\"image\">" in h:
+                blocks.append({"k":"img","t":re.search(r"src=\"([^\"]+)\"",h).group(1)}); continue
             txt = re.sub(r'<a [^>]*>\[(\d+)\]</a>', r'[[n\1]]', h)
             em = '<em>' in txt
             txt = unescape(re.sub('<[^>]+>','',txt)).strip()
